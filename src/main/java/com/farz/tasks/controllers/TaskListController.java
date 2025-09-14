@@ -1,0 +1,39 @@
+package com.farz.tasks.controllers;
+
+import com.farz.tasks.domain.dto.TaskListDto;
+import com.farz.tasks.domain.entities.Task;
+import com.farz.tasks.domain.entities.TaskList;
+import com.farz.tasks.mappers.TaskListMapper;
+import com.farz.tasks.services.TaskListService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(path = "/api/task-lists")
+public class TaskListController {
+
+    private final TaskListService taskListService;
+    private final TaskListMapper taskListMapper;
+
+    public TaskListController(TaskListService taskListService, TaskListMapper taskListMapper) {
+        this.taskListService = taskListService;
+        this.taskListMapper = taskListMapper;
+    }
+
+    @GetMapping
+    public List<TaskListDto> listTaskList() {
+        return taskListService.listTaskList()
+                .stream()
+                .map(taskListMapper::toDto)
+                .toList();
+    }
+
+    @PostMapping
+    public TaskListDto createTaskList(@RequestBody TaskListDto taskListDto){
+        TaskList createdTaskList = taskListService.createTaskList(
+                taskListMapper.fromDto(taskListDto)
+        );
+        return taskListMapper.toDto(createdTaskList);
+    }
+}
