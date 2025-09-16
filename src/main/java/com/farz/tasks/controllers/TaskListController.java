@@ -12,7 +12,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @RestController
-@RequestMapping(path = "/api/task-lists")
+@RequestMapping(path = "/api")
 public class TaskListController {
 
     private final TaskListService taskListService;
@@ -23,7 +23,7 @@ public class TaskListController {
         this.taskListMapper = taskListMapper;
     }
 
-    @GetMapping
+    @GetMapping(path = "/task-lists")
     public List<TaskListDto> listTaskList() {
         return taskListService.listTaskList()
                 .stream()
@@ -31,7 +31,7 @@ public class TaskListController {
                 .toList();
     }
 
-    @PostMapping
+    @PostMapping(path = "/task-lists")
     public TaskListDto createTaskList(@RequestBody TaskListDto taskListDto){
         TaskList createdTaskList = taskListService.createTaskList(
                 taskListMapper.fromDto(taskListDto)
@@ -39,8 +39,30 @@ public class TaskListController {
         return taskListMapper.toDto(createdTaskList);
     }
 
-    @GetMapping(path = "/{task_list_id}")
+    @GetMapping(path = "/task-lists/{task_list_id}")
     public Optional<TaskListDto> getTaskList(@PathVariable("task_list_id") UUID taskListId){
         return taskListService.getTaskList(taskListId).map(taskListMapper::toDto);
     }
+
+    @PutMapping(path = "/task-lists/{task_list_id}")
+    public TaskListDto updateTaskList(
+            @PathVariable("task_list_id") UUID taskListId,
+            @RequestBody TaskListDto taskListDto
+    ){
+       TaskList updatedTaskList= taskListService.updateTaskList(
+                taskListId,
+                taskListMapper.fromDto(taskListDto)
+
+        );
+
+        return taskListMapper.toDto(updatedTaskList);
+    }
+
+    @DeleteMapping(path = "/task-lists/{task_list_id}")
+    public void deleteTaskList(@PathVariable("task_list_id") UUID taskListId){
+            taskListService.deleteTaskList(taskListId);
+        }
+
+
+
 }
