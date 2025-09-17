@@ -3,6 +3,7 @@ package com.farz.tasks.services.imp;
 import com.farz.tasks.domain.entities.TaskList;
 import com.farz.tasks.repositories.TaskListRepository;
 import com.farz.tasks.services.TaskListService;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -53,6 +54,7 @@ public class TaskListServiceImp implements TaskListService {
         return taskListRepository.findById(id);
     }
 
+    @Transactional
     @Override
     public TaskList updateTaskList(UUID taskListId, TaskList taskList) {
         if(null == taskList.getId()){
